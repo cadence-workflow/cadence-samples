@@ -1,0 +1,7 @@
+# Dynamic config for this sample's Cadence server only (see docker-compose.yml).
+
+# Semaphores are off by default. Turn them on for the sample's domain.
+system.enableDistributedSemaphore:
+- value: true
+  constraints:
+    domainName: "cadence-samples"
