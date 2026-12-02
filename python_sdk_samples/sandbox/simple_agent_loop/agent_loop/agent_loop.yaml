@@ -1,0 +1,30 @@
+# syntax=docker/sandbox-kit:3
+# Descriptor for policy/credentials. On sbx v0.55, run via:
+#   ./build.sh
+#   sbx run -d --template local/claude-agent-loop:latest shell
+#   sbx exec <name> python /app/claude_agent_loop.py "<prompt>" 4
+schemaVersion: "3"
+kind: workload
+displayName: Claude Agent Loop
+description: One-shot Anthropic-compatible agent loop for Cadence sandboxed activities
+
+capabilities:
+  - type: com.docker.sandbox/sbx@1
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - api.anthropic.com:443
+          - host.docker.internal:11434
+  - type: com.docker.sandbox/credential@1
+    description: Anthropic API access (ignored when using local Ollama)
+    config:
+      service: anthropic
+      phase: runtime
+      apiKey:
+        name: ANTHROPIC_API_KEY
+        proxyManaged: true
+        inject:
+          - domain: api.anthropic.com
+            header: x-api-key
+            format: "%s"
