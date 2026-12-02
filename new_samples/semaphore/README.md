@@ -39,29 +39,9 @@ two calls in the workflow, and the server keeps the tokens.
 * Go.
 * Git.
 
-Semaphores aren't released yet: the server change (cadence-workflow/cadence#8819) and the client
-change (cadence-workflow/cadence-go-client#1556) are still in review. Until both are released,
-build them from their pull requests.
-
-### Server image
-
-Check out the server pull request in any folder, and build the image that this sample's
-[docker-compose.yml](docker-compose.yml) uses:
-
-```bash
-git clone https://github.com/cadence-workflow/cadence.git
-cd cadence
-git fetch origin pull/8819/head:semaphore-server
-git checkout semaphore-server
-docker build . -t cadence-server:semaphore-auto-setup --build-arg TARGET=auto-setup
-```
-
-The build compiles the server, so it takes a while.
-
-### Client
-
-This repo's `go.mod` points `go.uber.org/cadence` at `../cadence-go-client`. Check out the client
-pull request there, next to this repo:
+The semaphore workflow API in the Go client (cadence-workflow/cadence-go-client#1556) is still in
+review. Until it's released, check out the client from its pull request. This repo's `go.mod`
+points `go.uber.org/cadence` at `../cadence-go-client`, so check it out there, next to this repo:
 
 ```bash
 cd <the folder that contains cadence-samples>
@@ -78,8 +58,8 @@ cadence-samples/
 cadence-go-client/   on the semaphore-client branch
 ```
 
-Once both changes are released, the sample will use the `master-auto-setup` image and the released
-client, and these steps go away.
+Once the client change is released, the sample will use the released client, and this step goes
+away.
 
 ## Set up
 
@@ -88,13 +68,16 @@ Run all commands from this folder.
 ### 1. Start the cluster
 
 ```bash
+docker compose pull
 docker compose up -d
 ```
 
-This starts Cadence and Cadence Web at [localhost:8088](http://localhost:8088). Cadence Web doesn't
-show semaphore events yet, so this sample reads histories with the CLI. The cluster uses
-[dynamicconfig/semaphore.yaml](dynamicconfig/semaphore.yaml), which turns semaphores on for the
-`cadence-samples` domain with `system.enableDistributedSemaphore`. They are off by default.
+This starts Cadence and Cadence Web at [localhost:8088](http://localhost:8088). `docker compose pull`
+gets the latest `ubercadence/server:master-auto-setup`; an older copy of that image can't run this
+sample. Cadence Web doesn't show semaphore events yet, so this sample reads histories with the CLI.
+The cluster uses [dynamicconfig/semaphore.yaml](dynamicconfig/semaphore.yaml), which turns
+semaphores on for the `cadence-samples` domain with `system.enableDistributedSemaphore`. They are
+off by default.
 
 ### 2. Register the domain
 
