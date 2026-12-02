@@ -1,6 +1,6 @@
 module github.com/uber-common/cadence-samples
 
-go 1.26.0
+go 1.26.2
 
 toolchain go1.26.9
 
@@ -12,7 +12,7 @@ require (
 	github.com/pkg/errors v0.9.1
 	github.com/stretchr/testify v1.12.1
 	github.com/uber-go/tally v3.5.8+incompatible
-	github.com/uber/cadence-idl v0.0.0-20260609034356-3ee08a98cf70
+	github.com/uber/cadence-idl v0.0.0-20261130180052-d26919ae8567
 	github.com/uber/jaeger-client-go v2.30.0+incompatible
 	go.uber.org/cadence v1.4.0-rc.3
 	go.uber.org/yarpc v1.88.0
@@ -67,8 +67,10 @@ require (
 	golang.org/x/text v0.43.0 // indirect
 	golang.org/x/time v0.0.0-20191024005414-555d28b269f0 // indirect
 	golang.org/x/tools v0.52.0 // indirect
-	golang.org/x/tools/go/expect v0.1.1-deprecated // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260706201446-f0a921348800 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 	honnef.co/go/tools v0.5.1 // indirect
 )
+
+// TODO: remove once a client release includes the semaphore workflow API.
+replace go.uber.org/cadence => ../cadence-go-client

@@ -28,6 +28,7 @@ This directory contains samples demonstrating various Cadence workflow concepts.
 | [query/](query/) | Workflow query patterns |
 | [retryactivity/](retryactivity/) | Activity retry with configurable retry policies |
 | [schedule/](schedule/) | Schedule SDK: create, describe, pause, unpause, backfill, update, list, and delete schedules |
+| [semaphore/](semaphore/) | Semaphores: at most N workflows run a block of code at once, with wait timeouts and release on close |
 | [sideeffect/](sideeffect/) | Side effect for non-deterministic operations (e.g. UUID generation) |
 | [signal/](signal/) | Workflow signal patterns: single-signal completion, and ordered processing of out-of-order signals with timeouts |
 | [signalcounter/](signalcounter/) | Signal-driven counter workflow |
